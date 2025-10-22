@@ -1,38 +1,95 @@
-📢 Projeto: Detecção Automatizada de Fungos em Bananas com Raspberry Pi 🍌🤖
+FungoEye: Sistema de Análise Remota de Fungos
 
-🚀 Finalizamos um projeto incrível que une hardware, visão computacional e inteligência artificial para automatizar a detecção de fungos em bananas, diretamente com uma Raspberry Pi e um servidor remoto com interface gráfica.
+O FungoEye é uma aplicação de desktop desenvolvida em Python (usando Tkinter) para simular e gerenciar a análise de imagens capturadas de um ambiente de cultivo. Ele simula a classificação de contaminação por fungos e permite ao usuário revisar o lote de imagens, salvar relatórios e mover os arquivos processados para o histórico.
 
-🔍 O que fizemos:
+A arquitetura utiliza múltiplas telas (Menu Principal e Tela de Análise) para garantir uma navegação fluida e profissional.
 
-Utilizamos uma Raspberry Pi com câmera para capturar imagens de bananas.
+Pré-requisitos e Instalação
 
-As imagens são enviadas automaticamente para um computador remoto.
+Para executar o FungoEye, você precisa ter o Python instalado (versão 3.6 ou superior) e as seguintes bibliotecas:
 
-No servidor, um modelo de machine learning analisa as imagens e identifica a presença e o tipo de fungo, se houver.
+Instalar o Python: Baixe e instale a versão mais recente do Python.
 
-Criamos uma interface gráfica para visualizar o resultado da análise.
+Instalar Dependências: Abra o terminal (ou Prompt de Comando) e execute o seguinte comando:
 
-Geramos automaticamente um relatório em PDF com os dados da detecção.
+pip install Pillow
 
-🎯 Por que isso importa?
 
-O projeto busca reduzir perdas na cadeia produtiva de alimentos, especialmente em etapas de armazenamento e transporte. A identificação precoce de fungos pode economizar tempo, dinheiro e evitar desperdícios.
+Como Executar
 
-🧠 Tecnologias utilizadas:
+O projeto consiste em um único arquivo principal: detectar_fungo.py.
 
-Raspberry Pi 4
+Estrutura de Pastas: Certifique-se de que as seguintes pastas existam no mesmo diretório do arquivo Python. A aplicação as criará automaticamente se não existirem:
 
-OpenCV + Python
+analisar/: Onde você deve colocar as novas imagens (.jpg ou .png) para análise.
 
-Classificação com IA (CNN)
+relatorios_historico/: Onde os lotes processados e os relatórios .txt consolidados serão salvos.
 
-Interface em Python (Tkinter ou Web)
+Execução: Abra o terminal no diretório do projeto e execute:
 
-Geração de PDF com fpdf / reportlab
+python detectar_fungo.py
 
-👥 Equipe:
 
-João Vitor Spiller – Hardware & Raspberry
-Geraldo Konig – Cientistsa de Dados & Machine Learning
-Jean Canova – Backend & Integração
-Marcos Ferreira – Interface/Frontend & Relatórios
+Funcionalidades da Aplicação
+
+1. Menu Principal (StartPage)
+
+Esta é a tela de boas-vindas e o hub de navegação.
+
+Iniciar Análise de Lote: Navega para a Tela de Análise, onde o usuário pode carregar e revisar as imagens.
+
+Ver Relatórios Históricos: Tenta abrir a pasta relatorios_historico/ no explorador de arquivos do sistema operacional, facilitando o acesso aos lotes já salvos.
+
+Sair: Fecha a aplicação.
+
+2. Tela de Análise (AnalysisPage)
+
+Esta é a área de trabalho para revisão e tomada de decisão.
+
+Elemento
+
+Função
+
+Imagem Principal
+
+Exibe a imagem atual em um tamanho ampliado (até 750x750) para uma revisão detalhada.
+
+Resultado Individual
+
+Simula a classificação da IA para a imagem atual (e.g., "Fungo DETECTADO", "Risco Moderado", "Saudável") com cores de destaque.
+
+Contaminação Individual
+
+Exibe a porcentagem de probabilidade de contaminação da imagem atual.
+
+Percentual do Lote
+
+NOVO: Exibe a porcentagem consolidada de todas as imagens do lote classificadas como risco. Isso oferece uma visão geral imediata do estado de todo o lote.
+
+< Anterior / Próxima >
+
+Navega entre as imagens carregadas no lote atual.
+
+Recarregar Novo Lote
+
+Lê a pasta analisar/ novamente, carrega as novas imagens e inicia a simulação de análise.
+
+Salvar Lote Analisado
+
+Move todas as imagens da pasta analisar/ para uma subpasta datada em relatorios_historico/ e gera um relatório .txt consolidado com os resultados de cada imagem e o resumo do lote.
+
+< Menu Principal
+
+Retorna ao Menu Principal sem fechar o programa.
+
+📐 Simulação de Análise
+
+A função de análise (simular_analise) é atualmente uma simulação baseada no tamanho do arquivo.
+
+Risco Alto: > 85% (Cor Vermelha)
+
+Risco Moderado: > 70% (Cor Laranja)
+
+Saudável: < 70% (Cor Verde)
+
+Para integração futura: Esta função é o ponto de substituição onde um modelo real de TensorFlow (TENSORFLOW_MODEL = 'modelo/model_fungo_final.h5') seria carregado e usado para prever a contaminação real.
